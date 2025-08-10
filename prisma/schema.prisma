@@ -1,0 +1,94 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = env("DATABASE_PROVIDER")
+  url      = env("DATABASE_URL")
+}
+
+model Course {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  days        Int
+  priceAED    Int
+  summary     String
+  syllabus    String
+  youtubeUrl  String?
+  image       String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Gadget {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  category    String
+  priceAED    Int
+  specs       String
+  image       String
+  inStock     Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Machine {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  type        String
+  priceAED    Int
+  depositAED  Int?
+  specs       String
+  image       String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model EventPackage {
+  id           String   @id @default(cuid())
+  slug         String   @unique
+  title        String
+  dailyRateAED Int
+  includes     String
+  image        String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model QuizQuestion {
+  id          String   @id @default(cuid())
+  question    String
+  options     String[]
+  correctIdx  Int
+  difficulty  Int
+  createdAt   DateTime @default(now())
+}
+
+model DiscountCode {
+  id        String   @id @default(cuid())
+  code      String   @unique
+  percent   Int
+  capAED    Int
+  expiresAt DateTime
+  used      Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model Order {
+  id          String   @id @default(cuid())
+  orderNo     String   @unique
+  items       Json
+  subtotalAED Int
+  customer    Json
+  createdAt   DateTime @default(now())
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+}

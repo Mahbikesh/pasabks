@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #1b120e;
+  --fg: #efe7df;
+}
+html, body { height: 100%; background: var(--bg); color: var(--fg); }
+.card { @apply rounded-2xl shadow-roast bg-roast-900/70 backdrop-blur; }
+.btn { @apply inline-flex items-center justify-center rounded-2xl bg-roast-700 hover:bg-roast-600 px-4 py-2 transition; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
